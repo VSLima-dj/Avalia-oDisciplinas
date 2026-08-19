@@ -196,3 +196,7 @@ A aplicação será dividida em três partes principais:
 │   Armazenamento das informações do      │
 │   sistema                               │
 └─────────────────────────────────────────┘
+
+
+-refinar oque e onde deve ser cadastrado: ex: professor, disciplina, etc...
+-implementar a API
