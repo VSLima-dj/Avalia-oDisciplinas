@@ -152,8 +152,36 @@ Resposta JSON
    ↓
 Front-end
 
+## 2. API REST
 
-# 2. Arquitetura do Sistema
+A API será responsável pela comunicação entre o Front-end e o Back-end,
+utilizando o padrão REST, HTTP e JSON.
+
+### 2.1 Recursos da API
+
+A API terá os seguintes recursos principais:
+
+- `/api/alunos`
+- `/api/professores`
+- `/api/disciplinas`
+- `/api/turmas`
+- `/api/vinculos`
+- `/api/periodos`
+- `/api/avaliacoes`
+- `/api/resultados`
+
+### 13.2. Professores
+
+Responsável pelo cadastro e consulta dos professores.
+
+```text
+GET   /api/professores
+POST  /api/professores
+GET   /api/professores/:id
+
+
+
+# 3. Arquitetura do Sistema
 
 A arquitetura será baseada no modelo cliente-servidor.
 
