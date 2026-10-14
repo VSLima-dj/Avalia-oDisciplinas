@@ -33,23 +33,20 @@ vinculados à sua turma.
 
 ### RF02 — Responder avaliação
 
-O sistema deve permitir que o aluno avalie uma disciplina e seu respectivo
-professor.
+O sistema deve permitir que o aluno avalie uma disciplina e o professor responsável por ela, desde que esse vínculo pertença à sua turma e exista um período de avaliação aberto.
 
 ### RF03 — Registrar avaliação
 
-O sistema deve permitir o envio de notas de 1 a 5 para os critérios definidos
-e de um comentário opcional.
+O sistema deve permitir que o aluno atribua notas de 1 a 5 aos cinco critérios fixos de avaliação, apresentados em uma única tela, e adicione um comentário opcional de até 500 caracteres.
 
 ### RF04 — Impedir avaliações duplicadas
 
-O sistema deve impedir que o aluno avalie a mesma combinação de disciplina e
-professor mais de uma vez no mesmo período.
+o sistema deve impedir que um aluno envie mais de uma avaliação para a mesma combinação de disciplina, professor e turma durante o mesmo período.
 
 ### RF05 — Controlar período de avaliação
 
 O sistema deve permitir que o coordenador abra e encerre os períodos de
-avaliação.
+avaliaçã. Com mecanismos de estabelecimento de datas e horários, o sistema deve liberar ou bloquear os formulários de avaliação para os alunos, aceitando respostas somente durante o período aberto.
 
 ### RF06 — Gerenciar estrutura
 
@@ -64,17 +61,16 @@ das avaliações.
 ### RF08 — Filtrar resultados
 
 O sistema deve permitir que o coordenador filtre os resultados por disciplina,
-professor e período.
+professor e período e turma.
 
 ### RF09 — Exibir médias
 
-O sistema deve calcular e apresentar as médias dos critérios quando houver
-quantidade suficiente de avaliações.
+O sistema deve apresentar as médias das avaliações somente quando houver pelo menos cinco avaliações válidas para o resultado consultado. Abaixo desse limite, deve informar que a amostra é insuficiente.
 
 ### RF10 — Preservar anonimato
 
 O sistema deve apresentar os resultados sem associá-los à identidade dos
-alunos.
+alunos, de maneira que apenas a coordenação possa visualizar as respostas individuais, caso necessário.
 
 ### RF11 — Gerenciar acesso
 
@@ -128,7 +124,7 @@ A identidade do aluno não deve ser apresentada junto à avaliação.
 
 ### RN02 — Uma avaliação por período
 
-Cada aluno pode avaliar uma combinação de disciplina e professor apenas uma
+Cada aluno pode avaliar uma combinação de disciplina e professor mais de uma
 vez por período.
 
 ### RN03 — Avaliação sem edição
