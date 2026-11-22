@@ -5,11 +5,17 @@
 | **Data**       | 31/08/2026                |
 | **Baseado em** | `requirements.md`        |
 
+
 ## Overview
 
-O Sistema de Avaliação de Disciplinas é uma aplicação que substitui processos manuais de avaliação de professores e disciplinas por um fluxo digital, permitindo que alunos avaliem as disciplinas e professores de sua turma e que coordenadores administrem períodos de avaliação, a estrutura acadêmica (disciplinas, professores, turmas e seus vínculos) e consultem resultados consolidados.
+O Sistema de Avaliação de Disciplinas é uma aplicação web que substitui processos manuais de avaliação de professores e disciplinas por um fluxo digital, permitindo que alunos avaliem as disciplinas e professores de sua turma e que coordenadores administrem períodos de avaliação, a estrutura acadêmica (disciplinas, professores, turmas e seus vínculos) e consultem resultados consolidados.
 
-A arquitetura segue o padrão **cliente-servidor**, com um Front-end em **React  + Expo** (Expo Router) responsável pela interface e pelas validações básicas de entrada, uma **API REST em JavaScript/Node.js** concentrando toda a lógica de negócio, validação e controle de permissões, e um **Banco de Dados** responsável pela persistência das informações. O sistema lida com regras fortemente ligadas à integridade dos dados — impedir avaliações duplicadas, restringir a avaliação às disciplinas da turma do aluno, controlar a abertura/fechamento de períodos e garantir o anonimato na exibição dos resultados — o que orienta as principais decisões de arquitetura abaixo.
+A arquitetura segue o padrão **cliente-servidor**, com um Front-end desenvolvido em **React, Vite e TypeScript**, utilizando **React Router** para gerenciamento das rotas e navegação. O Front-end é responsável pela interface, interação com o usuário e validações básicas de entrada.
+
+O Back-end consiste em uma **API REST em JavaScript/Node.js**, responsável por concentrar a lógica de negócio, validação e controle de permissões. O **Banco de Dados PostgreSQL** é responsável pela persistência das informações, com Sequelize como ORM.
+
+O sistema lida com regras fortemente ligadas à integridade dos dados — impedir avaliações duplicadas, restringir a avaliação às disciplinas da turma do aluno, controlar a abertura/fechamento de períodos e garantir o anonimato na exibição dos resultados — o que orienta as principais decisões de arquitetura abaixo.
+
  
 ### Decisões de Design Principais
 
@@ -23,7 +29,9 @@ A arquitetura segue o padrão **cliente-servidor**, com um Front-end em **React 
 
 - **Período de avaliação como controlador central do fluxo**: toda submissão de avaliação depende da existência de um período global aberto e de a data atual estar dentro do intervalo permitido. A turma e a disciplina não determinam a abertura do período; elas são verificadas por meio do vínculo acadêmico associado ao aluno. Abrir, encerrar ou reabrir períodos é uma ação exclusiva do coordenador. O sistema permitirá apenas um período aberto por vez, com proteção no banco de dados contra operações simultâneas.
 
-- **Interface mobile-first**: como o uso principal do aluno ocorre no celular (preenchimento de avaliação) e o do coordenador pode ocorrer tanto em tablet quanto em desktop (administração e consulta de resultados), o Front-end é construído em React Native + Expo, com foco em usabilidade mobile e boa legibilidade também em telas maiores.
+
+- **Interface web responsiva**: o sistema será desenvolvido como uma aplicação web utilizando React, Vite e TypeScript. A interface deverá se adaptar a diferentes tamanhos de tela, permitindo que alunos realizem avaliações e coordenadores administrem o sistema tanto em computadores quanto em dispositivos móveis por meio do navegador. A navegação entre as páginas será gerenciada pelo React Router.
+
 
 - **Regra de abertura e encerramento dos períodos**: o sistema permitirá apenas um período de avaliação aberto por vez. A abertura e o encerramento serão realizados exclusivamente pelo coordenador. Enquanto um período estiver aberto e dentro das datas permitidas, os alunos poderão avaliar os vínculos pertencentes às suas respectivas turmas. A API deverá validar o estado do período e as datas no momento do envio, impedindo novas avaliações quando o período estiver fechado ou fora do prazo. A regra de apenas um período aberto deverá ser protegida contra operações simultâneas.
 
@@ -64,7 +72,7 @@ graph TD
 ```mermaid
 sequenceDiagram
     participant Aluno
-    participant App as Front-end (React Native)
+    participant Web as Front-end Web (React)
     participant API as API REST
     participant DB as Banco de Dados
 
@@ -111,53 +119,60 @@ sequenceDiagram
 
 ### Camadas da aplicação
 
-| Camada             | Responsabilidade                                                                       | Tecnologia                       |
-| ------------------ | ---------------------------------------------------------------------------------------- | --------------------------------- |
-| Apresentação        | Renderização de telas, navegação condicional por perfil                                | React Native + Expo, Expo Router  |
-| Lógica de Estado    | Estado local, formulário de avaliação, filtros de consulta                             | React Hooks (useState, useEffect) |
-| Autenticação        | Login e identificação de perfil (Aluno / Coordenador)                                  | Autenticação via API              |
-| Serviço de Dados    | Comunicação com a API REST                                                             | Cliente HTTP (fetch/axios)        |
-| Validação e Permissões | Checagem de perfil, de período aberto e de pertencimento à turma em cada requisição | Middleware da API (Node.js)       |
-| Regras de Negócio   | Prevenção de duplicidade, cálculo de médias, anonimato, ranking                        | Camada de serviço da API          |
-| Persistência        | Armazenamento de alunos, professores, disciplinas, turmas, vínculos e avaliações       | Banco de Dados                    |
 
+| Camada | Responsabilidade | Tecnologia |
+|---|---|---|
+| Apresentação | Renderização das telas e componentes da aplicação web | React |
+| Desenvolvimento e Build | Ambiente de desenvolvimento e geração da aplicação | Vite |
+| Tipagem | Definição de tipos e interfaces da aplicação | TypeScript |
+| Navegação | Gerenciamento de rotas e navegação condicional por perfil | React Router |
+| Lógica de Estado | Estado local, formulários e filtros de consulta | React Hooks |
+| Autenticação | Login e identificação de perfil (Aluno / Coordenador) | Autenticação via API |
+| Serviço de Dados | Comunicação com a API REST | Cliente HTTP (fetch/axios) |
+| Validação e Permissões | Checagem de perfil, período aberto e pertencimento à turma | Middleware da API (Node.js) |
+| Regras de Negócio | Prevenção de duplicidade, cálculo de médias, anonimato e ranking | Camada de serviços da API |
+| Persistência | Armazenamento de alunos, professores, disciplinas, turmas, vínculos e avaliações | PostgreSQL + Sequelize |
 
 
 ### Árvore de Componentes
 
 ```
-App
+
+Aplicação Web
+│
 ├── Header
 │   ├── Logo do sistema
 │   └── UsuarioMenu (nome, perfil, logout)
-├── Rotas (Expo Router)
+│
+├── Rotas (React Router)
+│   │
 │   ├── /login
 │   │   └── LoginForm
+│   │
 │   ├── /aluno (perfil: Aluno)
-│   │   ├── TelaDisciplinas (disciplinas da turma do aluno)
+│   │   ├── TelaDisciplinas
 │   │   └── FormAvaliacao
-│   │       ├── CriteriosAvaliacao (5 critérios)
-│   │       ├── ComentarioOpcional (máx. 500 caracteres)
+│   │       ├── CriteriosAvaliacao
+│   │       ├── ComentarioOpcional
 │   │       └── ConfirmacaoEnvio
+│   │
 │   └── /coordenacao (perfil: Coordenador)
 │       ├── GestaoAcademica
 │       │   ├── CadastroDisciplina
 │       │   ├── CadastroProfessor
 │       │   └── CadastroTurma
-│       │  
-│       ├── GestaoPeriodos (abrir/fechar período)
+│       │
+│       ├── GestaoPeriodos
 │       └── ResultadosConsolidados
-│           ├── FiltroResultados (turma, disciplina, professor, período)
+│           ├── FiltroResultados
 │           ├── MediasPorDisciplina
 │           └── Ranking
+│
 └── Componentes Compartilhados
     ├── PeriodoStatusBadge
-    ├── CriterioInput (nota de 1 a 5)
+    ├── CriterioInput
     └── EstadoVazio
 ```
-
-
-
 ### Tela de gestão de períodos
 
 **Objetivo:** permitir que o coordenador controle a abertura, o encerramento e a reabertura dos períodos de avaliação.

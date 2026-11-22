@@ -1,6 +1,4 @@
 
--- Sistema de Avaliação de Disciplinas
--- PostgreSQL: execute em um banco vazio; este script cria as tabelas, não o banco.
 
 BEGIN;
 

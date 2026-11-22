@@ -124,8 +124,7 @@ A identidade do aluno não deve ser apresentada junto à avaliação.
 
 ### RN02 — Uma avaliação por período
 
-Cada aluno pode avaliar uma combinação de disciplina e professor mais de uma
-vez por período.
+Cada aluno pode avaliar uma combinação de disciplina e professor uma unica vez por período.
 
 ### RN03 — Avaliação sem edição
 
