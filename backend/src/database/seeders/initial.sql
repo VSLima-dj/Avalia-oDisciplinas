@@ -1,0 +1,1 @@
+-- Seeder inicial controlado pelo script backend/src/database/seed.js.

@@ -1,0 +1,2 @@
+-- Migration inicial: estrutura das oito tabelas do sistema.
+-- Aplicação: backend/src/database/migrate.js utiliza Sequelize sync.

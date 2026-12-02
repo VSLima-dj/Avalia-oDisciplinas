@@ -1,5 +1,12 @@
 Tasks --- Sistema de Avaliação de Disciplinas
 Equipe 11 --- João Vitor
+
+## Estado de conclusão
+- Implementação funcional concluída para o fluxo de aluno, coordenação, autenticação, períodos, resultados e estrutura acadêmica.
+- Frontend compilado e validado em navegador.
+- Backend validado com testes automatizados.
+- Ainda pendem substituição de PostgreSQL no ambiente local e testes end-to-end automatizados em navegador.
+
 Organização do projeto
 - [ ] T01 --- Preparar a estrutura do projeto
   - [ ] Criar o repositório principal do sistema.
