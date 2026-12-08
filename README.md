@@ -5,20 +5,24 @@ Aplicação web com frontend React/Vite/TypeScript e API Node.js/Express/Sequeli
 ## Pré-requisitos
 
 - Node.js 20 ou superior
-- PostgreSQL opcional em produção
-- SQLite é usado automaticamente no desenvolvimento local
+- PostgreSQL local ou hospedado
 
 ## Backend
 
 ```bash
 cd backend
 npm install
+```
+
+Configure `backend/.env` com uma URL PostgreSQL válida (copie `.env.example` e preencha `DATABASE_URL` com os dados do seu banco). A aplicação não inicia sem essa variável.
+
+```bash
 npm run migrate
 npm run seed
 npm run dev
 ```
 
-A API inicia em `http://localhost:4000`.
+A API conecta e prepara o schema PostgreSQL antes de começar a receber requisições em `http://localhost:4000`.
 
 Confirme que ela está ativa em `http://localhost:4000/api/health`.
 
@@ -64,7 +68,12 @@ Contas adicionais para teste:
 
 Todas as respostas seguem os formatos `sucesso/dados` e `sucesso/erro` definidos em `Specs/design.md`.
 
-Para PostgreSQL, configure `DATABASE_URL` no arquivo `backend/.env`.
+### PostgreSQL local e Render
+
+- **Local:** instale/inicie o PostgreSQL, crie um banco para a aplicação e configure `DATABASE_URL` em `backend/.env` usando a URL fornecida pela sua instalação. Não use SQLite.
+- **Render:** crie um banco Render PostgreSQL e configure `DATABASE_URL` nas variáveis de ambiente do serviço backend, preferindo a URL interna quando serviço e banco estiverem na mesma região.
+- Em produção, a conexão exige TLS e valida certificados por padrão. Para uma URL interna do Render que use certificado TLS autoassinado, defina `DATABASE_SSL_REJECT_UNAUTHORIZED=false` somente se necessário; conexões externas com certificados confiáveis devem manter a validação habilitada.
+- Configure também `FRONTEND_URL` com a origem publicada na Vercel.
 
 ## Frontend
 
