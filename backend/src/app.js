@@ -16,6 +16,7 @@ import { validate } from "./middlewares/validate.js";
 import { loginValidator, registerValidator, academicValidator, vinculoValidator, periodoValidator, avaliacaoValidator } from "./validators/index.js";
 
 const app = express();
+const vercelPreviewOriginPattern = /^https:\/\/avalia-o-disciplinas2-[a-z0-9-]+-jo-jo-7073\.vercel\.app$/;
 app.use(helmet());
 app.use(cors({
   origin(origin, callback) {
@@ -36,7 +37,8 @@ app.use(cors({
         isLocalNetworkOrigin = false;
       }
     }
-    callback(null, !origin || allowed.has(origin) || isLocalNetworkOrigin);
+    const isVercelPreviewOrigin = origin && vercelPreviewOriginPattern.test(origin);
+    callback(null, !origin || allowed.has(origin) || isLocalNetworkOrigin || isVercelPreviewOrigin);
   },
   credentials: true
 }));

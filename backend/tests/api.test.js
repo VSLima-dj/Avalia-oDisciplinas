@@ -50,3 +50,34 @@ test("validador rejeita cadastro incompleto", async (t) => {
   const body = await response.json();
   assert.equal(body.erro.codigo, "DADOS_INVALIDOS");
 });
+
+test("CORS aceita preflight do preview Vercel deste projeto", async (t) => {
+  const base = await startServer(t);
+  const origin = "https://avalia-o-disciplinas2-9fsemtdgq-jo-jo-7073.vercel.app";
+  const response = await fetch(`${base}/api/auth/login`, {
+    method: "OPTIONS",
+    headers: {
+      Origin: origin,
+      "Access-Control-Request-Method": "POST",
+      "Access-Control-Request-Headers": "content-type"
+    }
+  });
+
+  assert.equal(response.status, 204);
+  assert.equal(response.headers.get("access-control-allow-origin"), origin);
+  assert.equal(response.headers.get("access-control-allow-credentials"), "true");
+});
+
+test("CORS não aceita previews Vercel de outros projetos", async (t) => {
+  const base = await startServer(t);
+  const response = await fetch(`${base}/api/auth/login`, {
+    method: "OPTIONS",
+    headers: {
+      Origin: "https://outro-projeto-9fsemtdgq-jo-jo-7073.vercel.app",
+      "Access-Control-Request-Method": "POST",
+      "Access-Control-Request-Headers": "content-type"
+    }
+  });
+
+  assert.equal(response.headers.get("access-control-allow-origin"), null);
+});

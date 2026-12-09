@@ -73,7 +73,7 @@ Todas as respostas seguem os formatos `sucesso/dados` e `sucesso/erro` definidos
 - **Local:** instale/inicie o PostgreSQL, crie um banco para a aplicação e configure `DATABASE_URL` em `backend/.env` usando a URL fornecida pela sua instalação. Não use SQLite.
 - **Render:** crie um banco Render PostgreSQL e configure `DATABASE_URL` nas variáveis de ambiente do serviço backend, preferindo a URL interna quando serviço e banco estiverem na mesma região.
 - Em produção, a conexão exige TLS e valida certificados por padrão. Para uma URL interna do Render que use certificado TLS autoassinado, defina `DATABASE_SSL_REJECT_UNAUTHORIZED=false` somente se necessário; conexões externas com certificados confiáveis devem manter a validação habilitada.
-- Configure também `FRONTEND_URL` com a origem publicada na Vercel.
+- Configure também `FRONTEND_URL` com a origem principal publicada na Vercel. Previews do projeto `avalia-o-disciplinas2` da equipe `jo-jo-7073` também são aceitos pelo CORS.
 
 ## Frontend
 
